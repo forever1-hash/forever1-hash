@@ -1,0 +1,169 @@
+计算学生成绩：
+student = []
+while True:
+    sid = input("请输入学号（输入'end'结束）:")
+    if sid == 'end':
+        break
+    name = input("请输入姓名：")
+    age = int(input("请输入年龄："))
+    students.append({'学号'：sid,'姓名'：name,'年龄'：age})
+if not students:
+    print("没有输入学生信息")
+else:
+    total_age = sum(s['年龄'] for s in students)
+    average_age = total_age / len(students)
+    print(f"平均年龄为：{average_age:.2f}")
+    
+    print("小于平均年龄的学生信息：")
+    for s in students:
+        if s['年龄'] < average_age:
+            print(s)
+
+
+
+计算和
+sum_continue = 0
+for i in range(1,101):
+    if i % 3 ！= 0：
+        continue
+    sum_continue += i
+print(f"使用 comtinue 计算的和：{sum_continue}")
+
+
+sum_break = 0
+num = 1
+while True:
+    if num > 100:
+        break
+    if num % 3 == 0:
+        sum_break += num
+    num += 1
+ptint(f"使用 break 计算的和：{sum_break}")
+
+
+
+计算路费
+try:
+    s = float(input("请输入路程："))
+    if s < 250:
+        print(f"运费是：{s}")
+    elif 250 <= s < 500:
+        s = s * 0.98
+        print(f"运费是：{s}")
+    elif 500 <= s < 1000:
+        s = s * 0.95
+        print(f"运费是：{s}")
+    elif 1000 <= s < 2000:
+        s = s * 0.92
+        print(f"运费是：{s}")
+    elif 2000 <= s < 3000:
+        s = s * 0.90
+        print(f"运费是：{s}")
+    elif s >= 3000:
+        s = s * 0.85
+        print(f"运费是：{s}")
+except ValueError:
+    print("输入无效")
+
+
+
+while循环
+n = 1 #初始值
+while n <= 4: #终止条件
+    print("loop:%d" % n)
+    n += 1 #循环自变量
+
+
+
+
+
+int_list = list()
+
+#输入一组整数
+while True:
+    try:
+        n = input("number:").strip()
+        if n == "#":
+            break
+        int_list.append(int(n))
+    except Exception as e:
+        print(e)
+
+print(int_list)
+
+#求平均数
+sum_int = 0
+for i in int_list:
+    sum_int += i
+    
+average = sum_int / len(int_list)
+print(f"average:{average:.2f}")
+
+#获取小于平均数的数
+for p in int_list:
+    if p < average:
+        print(p)
+
+
+
+
+计算平方和
+while True:
+    try:
+        n = int(input("n:"))
+    except Exception as e :
+        print(e)
+    else:
+        break
+    finally:
+        print("test!")
+        
+result = n ** 2
+print(f"{n}**2 = {result}")
+
+
+
+
+平均数
+int_list = list()
+
+#输入一组整数
+n = int(input("number:"))
+for i in range(1,n+1):
+    tmp = input("n:").strip()
+    int_list.append(int(tmp))
+print(int_list)
+
+#求平均数
+sum_int = 0
+for i in int_list:
+    sum_int += i
+    
+average = sum_int / len(int_list)
+print(f"average:{average:.2f}")
+
+#获取小于平均数的数
+for p in int_list:
+    if p < average:
+        print(p)
+
+
+
+统计学生信息
+#学生信息输入
+all_list = list()
+n = int(input("n:"))
+for i in range(n):
+    stuInfo = input("id,name,score:").strip()
+    tmp_stu = stuInfo.split(",")
+    if len(tmp_stu) == 3:
+        stu_tuple = {'id':tmp_stu[0],'name':tmp_stu[1],'score':tmp_stu[2]}
+        all_list.append(stu_tuple)
+print(all_list)
+
+#平均成绩
+sum_score = 0
+for stu in all_list:
+    sum_score += int(stu[2])
+average = sum_score / n
+print(f"average:{average:.2f}")

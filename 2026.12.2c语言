@@ -1,0 +1,222 @@
+压缩算法
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int i;
+    char s[100];
+    while (scanf("%s",s)!= EOF)
+    {
+        int len = strlen(s);
+        int count = 1;
+        for( i = 0;i < len;i++)
+        {
+            if(i + 1 < len && s[i] == s[i + 1])
+            {
+                count++;
+            }else{
+                printf("%d%c",count,s[i]);
+                count = 1;
+            }
+        }
+        printf("\n");
+    }
+    return 0;
+}
+
+
+公交车
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+
+int main()
+{
+    int i;
+    int n,h;
+    while (scanf("%d %d",&n,&h)!= EOF)
+    {
+        int stations[25];
+        for( i = 0;i < n;i++)
+        {
+           scanf("%d",&stations[i]);
+        }
+        int min_dist = 10000;
+        int best_station = 0;
+        for(i = 0;i < n;i++)
+        {
+            int dist = abs(stations[i] - h);
+            if(dist < min_dist)
+            {
+                min_dist = dist;
+                best_station = stations[i];
+            }
+        }
+        printf("%d\n",best_station);
+    }
+    return 0;
+}
+
+
+
+成绩评估：
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int score;
+    while(scanf("%d",&score)!= EOF)
+        if(score < 0 || score > 100)
+        {
+            printf("Score is error!\n");
+        }else if (score >= 90){
+            printf("A\n");
+        }else if (score >= 80){
+            printf("B\n");
+        }else if (score >= 70){
+            printf("C\n");
+        }else if (score >= 60){
+            printf("D\n");
+        }else{
+            printf("E\n");
+        }
+    return 0;
+}
+
+
+
+输出问题
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int main()
+{
+    int i,j;
+    char s[6];
+    while(scanf("%s",s)!= EOF)
+    {
+        printf("%s,_ _ _ _ _%s, %c%c%C,%c%c%c_ _ _\n",s,s,s[0],s[1],s[2],s[0],s[1],s[2]);
+    }
+    return 0;
+}
+
+
+
+数字金字塔：
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int main()
+{
+    int T,t,n,i,j;
+    while(scanf("%d",&T)!= EOF)
+    {
+            for(t = 0;t < T;t++)
+            {
+                scanf("%d",&n);
+                for(i = 1; i <= n;i++)
+                {
+                    for(j = 1;j <= n - i;j++)
+                        printf(" ");
+                    for(j = 1;j <= i;j++)
+                        printf("%d ",i);
+                    printf("\n");
+                }
+            }
+    }
+    return 0;
+}
+
+
+
+
+奇偶数统计
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int main()
+{
+    int T,t,i;
+    while(scanf("%d",&T)!= EOF)
+    {
+            for(t = 0;t < T;t++)
+            {
+                int n;
+                scanf("%d",&n);
+                int odd = 0, even = 0;
+                for(i = 0;i < n;i++)
+                {
+                    int num;
+                    scanf("%d",&num);
+                    if(num % 2 != 0)
+                        odd++;
+                    else
+                        even++;
+                }
+                printf("%d %d\n",odd,even);
+            }
+    }
+    return 0;
+}
+
+
+
+级数求和
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int main()
+{
+    int k;
+    while(scanf("%d",&k)!= EOF)
+    {
+       double sum = 0.0;
+       int n = 0;
+       while(sum <= k)
+       {
+           n++;
+           sum += 1.0 / n;
+       }
+       printf("%d\n",n);
+    }
+    return 0;
+}
+
+
+
+
+
+各位数字和为5
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int main()
+{
+    int i;
+    int n,m;
+    while(scanf("%d %d",&n,&m)!= EOF)
+    {
+        int count = 0;
+        for(i = n;i <= m;i++)
+        {
+            int temp = i;
+            int sum = 0;
+            while(temp > 0)
+            {
+            sum += temp % 10;
+            temp /= 10;
+            }
+            if(sum == 5)
+                count++;
+        }
+        printf("%d\n",count);
+    }
+    return 0;
+}
