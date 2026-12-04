@@ -1,0 +1,128 @@
+#include <stdio.h>
+#include <stdlib.h>
+#define N 3
+
+struct ex1
+{
+    int num;
+    double s1,s2;
+};
+
+struct ex2
+{
+    int num[3];
+    double s[N];
+};
+
+void myfun4(struct ex2 *p)
+{
+    int i = 0;
+    struct ex2 *q=NULL;
+    for(q = p;q < p + 5;q++)
+    {
+        scanf("%d", &q->num);
+        for(i = 0;i < 3;i++)
+            scanf("%lf",&q->s[i]);
+    }
+    /*
+    p->num = 1023;
+    p->s[2] = 95.5;
+    */
+}
+int main()
+{
+    /*
+    double avg;
+    struct ex1 zhang;
+    zhang.num = 101;
+    zhang.s1 = 90;
+    zhang.s2 = 80;
+    avg = (zhang.s1 + zhang.s2) / 2;
+    printf("avg is %1f\n",avg);
+    printf("%10d%8.11f%8.11f%8.11f\n",zhang.num,zhang.s1,zhang.s2,avg);
+    */
+    /*
+    struct ex2 wang,*p;
+    int i = 0;
+    double avg,sum = 0;
+
+    //scanf("%d",&wang.num);
+    scanf("%d",&(*p).num);
+    for(i = 0;i < N;i++)
+    {
+        scanf("%lf",&(*p).s[i]);
+        //scanf("%lf",&wang.s[i]);
+    }
+    for(i = 0;i < N;i++)
+    {
+        sum += (*p).s[i];
+        //sum += wang.s[i];
+    }
+    avg = sum / N;
+    printf("%5d,%5lf",(*p)->num,avg);
+    //printf("%5d,%5lf",wang.num,avg);
+
+    struct ex2 wang,*p;
+    p = &wang;
+    int i = 0;
+    double temp;
+    scanf("%d",&(*p).num);
+    for(i = 0;i < N;i++)
+    {
+        scanf("%lf",&(*p).s[i]);
+    }
+    temp = (*p).s[0];
+    for(i = 0;i < N;i++)
+    {
+        if((*p).s[i] > temp);
+            temp = (*p).s[i];
+    }
+    printf("Max is %5lf",temp);
+    */
+    int i = 0,j = 0;
+    struct ex2 stu[5] = {0};
+    myfun4(stu);
+    for(i = 0;i < 5;i++)
+    {
+        printf("%d号学生成绩是：",stu[i].num);
+        for(j = 0;j < 3;j++)
+            printf("%5.1lf",stu[i].s[j]);
+        printf("\n");
+    }
+
+    struct ex2 temp_stu;
+    for(i = 0;i < 5 - i;i++)
+    {
+        for(j = 0;j < 5 - 1 - i;j++)
+        {
+            if(stu[j].s[2] > stu[j+1].s[2])
+            {
+                temp_stu = stu[j];
+                stu[j] = stu[j+1];
+                stu[j+1] = temp_stu;
+            }
+        }
+    }
+    printf("\n---排序后---\n");
+    for(i = 0;i < 5;i++)
+    {
+        printf("%d号学生成绩是：",stu[i].num);
+        for(j = 0;j < 3;j++)
+        {
+            printf("%5.1lf",stu[i].s[j]);
+        }
+        printf("\n");
+    }
+    double temp = stu[0].s[2];
+    int k = 0;
+    for(i = 0;i < 5;i++)
+    {
+        if(temp < stu[i].s[2])
+        {
+            temp = stu[i].s[2];
+            k = i;
+        }
+    }
+    printf("最后一列成绩最高的学生学号是%s,且成绩为%.1lf:",stu[k].num,temp);
+    return 0;
+}
